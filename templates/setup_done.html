@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Linkler Hazir{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Linkler Hazir</h1>
+    <p>Oyununuz olustu. Asagidaki iki linki kullanabilirsiniz.</p>
+    <p class="subtle">Oyun kodu: <strong>{{ game_id }}</strong></p>
+
+    <div class="link-card">
+        <label for="editLinkInput">Edit Linki (sifre ister)</label>
+        <div class="copy-row">
+            <input id="editLinkInput" type="text" readonly value="{{ edit_url }}">
+            <button class="btn btn-secondary" type="button" data-copy-target="editLinkInput">Kopyala</button>
+        </div>
+    </div>
+
+    <div class="link-card">
+        <label for="playLinkInput">Oyna Linki (sifre istemez)</label>
+        <div class="copy-row">
+            <input id="playLinkInput" type="text" readonly value="{{ play_url }}">
+            <button class="btn btn-secondary" type="button" data-copy-target="playLinkInput">Kopyala</button>
+        </div>
+    </div>
+
+    <div class="hero-actions">
+        <a class="btn btn-secondary" href="{{ url_for('edit_game', game_id=game_id) }}">Editore Don</a>
+        <a class="btn btn-primary" href="{{ url_for('play_game', game_id=game_id) }}">Oyunu Ac</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/copy_links.js') }}"></script>
+{% endblock %}

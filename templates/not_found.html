@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Sayfa Bulunamadi{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>404</h1>
+    <p>Istediginiz oyun veya sayfa bulunamadi.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Ana Sayfaya Don</a>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Jeopardy{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Jeopardy Game System</p>
+    <h1>Create a game, share the link, play instantly.</h1>
+    <p>
+        Hit <strong>Create</strong> to set up categories and questions with a password.
+        Hit <strong>Play</strong> to jump straight into a game using a code or link.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('join_game') }}">Play</a>
+        <a class="btn btn-secondary" href="{{ url_for('setup_new') }}">Create</a>
+    </div>
+</section>
+
+<section class="card-grid">
+    <article class="feature-card">
+        <h2>1. Setup</h2>
+        <p>Create a password, then configure categories, rows and columns.</p>
+    </article>
+    <article class="feature-card">
+        <h2>2. Get Links</h2>
+        <p>When you finish, an edit link and a play link are generated automatically.</p>
+    </article>
+    <article class="feature-card">
+        <h2>3. Play with Teams</h2>
+        <p>Set the number of teams, rename them, and manage scores with + / - buttons.</p>
+    </article>
+</section>
+{% endblock %}

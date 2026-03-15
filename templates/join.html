@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Jeopardy — Play{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Join a Game</h1>
+    <p>Enter your game code or the play link you were given.</p>
+
+    <form class="stack-form" method="post" action="{{ url_for('join_game') }}">
+        <label for="game_reference">Game Code or Link</label>
+        <input id="game_reference" name="game_reference" type="text" placeholder="e.g. a1b2c3d4" required>
+        <button class="btn btn-primary" type="submit">Start Game</button>
+    </form>
+</section>
+{% endblock %}

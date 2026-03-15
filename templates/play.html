@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Jeopardy — Play{% endblock %}
+
+{% block body_class %}play-mode{% endblock %}
+
+{% block content %}
+<section class="panel play-panel">
+    <div class="play-layout">
+        <aside class="team-column">
+            <h2>Teams</h2>
+
+            <div class="team-config">
+                <label for="teamCountInput">Number of teams</label>
+                <div class="team-config-controls">
+                    <input id="teamCountInput" type="number" min="1" max="8" value="2">
+                    <button id="applyTeamCount" class="btn btn-secondary" type="button">Apply</button>
+                </div>
+            </div>
+
+            <div class="active-points">
+                Active points: <span id="activeValue">100</span>
+            </div>
+
+            <div id="teamsContainer" class="teams-container"></div>
+
+            <button id="resetBoard" class="btn btn-ghost" type="button">Reset Board</button>
+        </aside>
+
+        <main class="board-column">
+            <div id="boardGrid" class="board-grid"></div>
+        </main>
+    </div>
+</section>
+
+<div id="clueModal" class="clue-modal hidden" role="dialog" aria-modal="true" aria-labelledby="clueModalTitle">
+    <div class="clue-modal-card">
+        <div class="clue-modal-head">
+            <h3 id="clueModalTitle">Question</h3>
+            <button id="closeModalBtn" class="icon-btn" type="button">✕</button>
+        </div>
+
+        <p id="clueQuestion" class="clue-question"></p>
+        <p id="clueAnswer" class="clue-answer hidden"></p>
+
+        <div class="clue-modal-actions">
+            <button id="toggleAnswerBtn" class="btn btn-secondary" type="button">Show Answer</button>
+            <button id="markCorrectBtn" class="btn btn-success" type="button">Correct</button>
+            <button id="markWrongBtn" class="btn btn-danger" type="button">Wrong</button>
+            <button id="markAskedBtn" class="btn btn-primary" type="button">Mark as Asked</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Winner Overlay ===== -->
+<div id="winnerOverlay" class="winner-overlay hidden" role="dialog" aria-modal="true">
+    <div id="confettiContainer" class="confetti-container"></div>
+    <div class="winner-card">
+        <div class="winner-trophy">🏆</div>
+        <p class="winner-title">Winner!</p>
+        <h2 id="winnerName" class="winner-name"></h2>
+        <p id="winnerScore" class="winner-score"></p>
+        <button id="closeWinnerBtn" class="btn btn-primary winner-close" type="button">Close</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script id="play-board-data" data-game-id="{{ game['id'] }}" type="application/json">{{ board|tojson }}</script>
+<script src="{{ url_for('static', filename='js/play.js') }}"></script>
+{% endblock %}

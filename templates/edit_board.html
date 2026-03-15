@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Jeopardy Editor{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-header-row">
+        <h1>Oyun Editoru</h1>
+        <a class="link-chip" href="{{ play_url }}" target="_blank" rel="noopener">Oyna Linkini Ac</a>
+    </div>
+
+    <p class="subtle">Oyun kodu: <strong>{{ game['id'] }}</strong></p>
+
+    <form id="editorForm" method="post" action="{{ url_for('edit_save', game_id=game['id']) }}">
+        <div class="editor-toolbar">
+            <label for="colsInput">Sutun</label>
+            <input id="colsInput" type="number" min="1" max="8">
+
+            <label for="rowsInput">Satir</label>
+            <input id="rowsInput" type="number" min="1" max="8">
+
+            <button id="rebuildBoard" class="btn btn-secondary" type="button">Izgarayi Guncelle</button>
+        </div>
+
+        <div id="editorGrid" class="editor-grid"></div>
+
+        <input type="hidden" id="boardPayloadInput" name="board_payload">
+
+        <div class="editor-actions">
+            <button class="btn btn-secondary" type="submit" name="action" value="save">Kaydet</button>
+            <button class="btn btn-primary" type="submit" name="action" value="finish">Bitir ve Linkleri Al</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="editor-board-data" type="application/json">{{ board|tojson }}</script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}
